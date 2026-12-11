@@ -32,7 +32,9 @@ async function open(): Promise<Database> {
         (await pg.begin((tx) => fn(wrap(tx)))) as T,
     };
   }
-  const dir = path.resolve(process.env.GREENI_DATA_DIR || ".greeni");
+  const dir = path.resolve(
+    process.env.GREENI_DATA_DIR || (process.env.VERCEL ? "/tmp/.greeni" : ".greeni"),
+  );
   await mkdir(dir, { recursive: true });
   const pg = new PGlite(dir);
   await pg.waitReady;

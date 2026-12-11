@@ -24,7 +24,6 @@ const config: NextConfig = {
         headers: [
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
@@ -32,7 +31,7 @@ const config: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+              "frame-ancestors 'self' https://code-by-suraj.vercel.app http://localhost:3005 http://localhost:4000; object-src 'none'; base-uri 'self'; form-action 'self'",
           },
         ],
       },

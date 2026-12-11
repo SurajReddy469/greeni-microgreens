@@ -3,7 +3,15 @@ const schema = z.object({
   GREENI_MODE: z
     .enum(["development", "staging", "production"])
     .default("development"),
-  NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
+  NEXT_PUBLIC_SITE_URL: z
+    .url()
+    .default(
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : process.env.VERCEL_URL
+          ? `https://${process.env.VERCEL_URL}`
+          : "http://localhost:3000",
+    ),
   DATABASE_URL: z.string().optional(),
   NEXT_PUBLIC_SUPABASE_URL: z.string().optional(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().optional(),
@@ -24,7 +32,7 @@ export const gateway = Boolean(
   env.RAZORPAY_WEBHOOK_SECRET,
 );
 export function validateConfig() {
-  if ((!demo || process.env.VERCEL || env.GREENI_MODE === "staging") && local)
+  if ((!demo || env.GREENI_MODE === "staging") && local)
     throw Error("Configure the hosted database and Supabase Authentication.");
   if (
     !local &&

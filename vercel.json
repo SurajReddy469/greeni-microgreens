@@ -1,11 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "schedules": {
-    "maintenance": {
-      "schedule": "*/15 * * * *",
+  "crons": [
+    {
       "path": "/api/maintenance",
-      "requestMethod": "GET"
+      "schedule": "0 0 * * *"
     }
-  }
+  ]
 }
-
